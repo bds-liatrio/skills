@@ -8,7 +8,7 @@ Setup, day-to-day commands, and patterns for working in this catalog. Architectu
 | --- | --- |
 | [uv](https://docs.astral.sh/uv/) | Python 3.12+ toolchain + deps (`uv sync`) |
 | [Task](https://taskfile.dev) | Single automation entry point (`Taskfile.yml`) |
-| Node / `npx` | Only for `task verify-discovery` (skills CLI) |
+| [Bun](https://bun.sh) / `bunx` | Only for `task verify-discovery` (skills CLI). Prefer `bun`/`bunx` over `npm`/`npx`. |
 | Cursor `agent` CLI | Only for `task evals` (skill-creator agent runs) |
 
 No Docker, no local services, no app `.env` for ordinary work.
@@ -39,7 +39,6 @@ uv run python scripts/sync_upstream_skills.py
 | Validate skill-creator `evals/evals.json` | `task evals:validate` (optional `SKILL=name`) |
 | Run skill-creator evals via Cursor agent | `task evals` (all skills with `evals/`); `task evals SKILL=name` (one). Uses Sonnet 5 (`claude-sonnet-5-high`); override with `MODEL=…`. One agent per eval in parallel, then aggregate. |
 | Confirm skills CLI sees this path | `task verify-discovery` |
-| Dry-run as Cursor Agent Plugin | `ln -s "$(pwd)" ~/.cursor/plugins/local/systemfiles-skills` then reload Cursor |
 | Refresh vendored skills | `task sync-upstream-skills` |
 | Propose catalog from another project | `task capture-project PROJECT=/path/to/project` |
 | Install git hooks | `task install-hooks` |
@@ -73,6 +72,11 @@ Or generate candidates: `task capture-project PROJECT=…` (local-only installs 
 - Skill-scoped helpers: `skills/<name>/scripts/`.
 - Tests live under `tests/` at the repo root (import/path against skill scripts as needed).
 - Pre-commit already runs `uv run pytest -q` as `skill-contract-tests`; still run `task ci` before review.
+- Keep helpers stdlib-only and offline so they run wherever the skill is installed. A helper that needs a local browser (`sykesdev-design-system/scripts/render_check.py`) stays out of pytest and is run by hand.
+
+### Skills that ship binary assets
+
+`skills/sykesdev-design-system/` carries self-hosted fonts and the logo master so the skill works offline after install. `check-added-large-files` excludes that logo directory; keep the exclusion narrow rather than raising the repo-wide ceiling.
 
 ### Docs and spelling
 
@@ -85,7 +89,7 @@ Or generate candidates: `task capture-project PROJECT=…` (local-only installs 
 
 - Don’t commit credentials; gitleaks is in the lint gate.
 - Local development needs no secrets.
-- Scheduled upstream sync in CI needs `SYNC_UPSTREAM_PAT` (see `CONTRIBUTING.md`).
+- Scheduled upstream sync uses `GITHUB_TOKEN` (no PAT). CI follows via `workflow_run`. See `CONTRIBUTING.md`.
 
 ### Branches and commits
 

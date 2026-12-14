@@ -5,25 +5,36 @@ Valid types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, rev
 
 Examples:
   feat(skills): add new aws-vpc-creator skill
-  fix: correct frontmatter in work-breakdown
+  fix: correct frontmatter in issue-triage
   docs: update install instructions
 
 The PR title is validated automatically.
 -->
 
-## Why?
+<!-- Required writing rules:
+- Be extremely concise. Even sacrifice grammar for the sake of concision.
+- Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.
+-->
 
-<!-- Summarize the motivation for this change. -->
+## Why
 
-## What Changed?
+<!-- Briefly explain why this change is needed, in plain language. -->
 
-<!-- Call out the key updates (which skill(s) added/updated, tooling changes, etc.). -->
+## What changed
 
-## Additional Notes
+<!-- Describe each acceptance criterion and how this PR meets it. Keep it plain and concise. -->
 
-<!-- Optional: follow-ups, rollout concerns, or reviewer guidance. -->
+| Acceptance criteria | How this PR addresses it |
+| --- | --- |
+|  |  |
+
+### Validation
 
 - [ ] Ran validation: `task validate`
 - [ ] Ran the full gate: `task lint`
 - [ ] New/updated skills have valid `SKILL.md` frontmatter (`name` + `description`)
 - [ ] Verified discovery: `task verify-discovery`
+
+## Additional notes or context
+
+<!-- Include only information that is relevant and does not fit above. -->
