@@ -2,7 +2,7 @@
 #
 # scripts/sync_upstream_skills.py clones each [[skill]] below and copies its
 # skill folder into skills/<name>/ (committed), so it installs via
-# `npx skills add SystemFiles/skills --skill <name>`. A scheduled GitHub Action
+# `bunx skills add SystemFiles/skills --skill <name>`. A scheduled GitHub Action
 # keeps the vendored copies fresh. Do NOT hand-edit skills/<name>/ for vendored
 # skills; edit this catalog instead. See CONTRIBUTING.md.
 #
@@ -13,9 +13,19 @@
 #   ref   optional  branch/tag (defaults to the upstream default branch)
 
 [[skill]]
-name = "agent-browser"
-repo = "vercel-labs/agent-browser"
-path = "skills/agent-browser"
+name = "code-review"
+repo = "mattpocock/skills"
+path = "skills/engineering/code-review"
+
+[[skill]]
+name = "codebase-design"
+repo = "mattpocock/skills"
+path = "skills/engineering/codebase-design"
+
+[[skill]]
+name = "domain-modeling"
+repo = "mattpocock/skills"
+path = "skills/engineering/domain-modeling"
 
 [[skill]]
 name = "grill-me"
@@ -38,16 +48,61 @@ repo = "mattpocock/skills"
 path = "skills/engineering/improve-codebase-architecture"
 
 [[skill]]
+name = "prototype"
+repo = "mattpocock/skills"
+path = "skills/engineering/prototype"
+
+[[skill]]
+name = "research"
+repo = "mattpocock/skills"
+path = "skills/engineering/research"
+
+[[skill]]
+name = "tdd"
+repo = "mattpocock/skills"
+path = "skills/engineering/tdd"
+
+[[skill]]
 name = "teach"
 repo = "mattpocock/skills"
 path = "skills/productivity/teach"
 
 [[skill]]
-name = "test-driven-development"
-repo = "obra/superpowers"
-path = "skills/test-driven-development"
+name = "to-spec"
+repo = "mattpocock/skills"
+path = "skills/engineering/to-spec"
+
+[[skill]]
+name = "to-tickets"
+repo = "mattpocock/skills"
+path = "skills/engineering/to-tickets"
 
 [[skill]]
 name = "wayfinder"
 repo = "mattpocock/skills"
 path = "skills/engineering/wayfinder"
+
+[[skill]]
+name = "clean-code"
+repo = "sickn33/agentic-awesome-skills"
+path = "skills/clean-code"
+
+[[skill]]
+name = "documentation"
+repo = "anthropics/knowledge-work-plugins"
+path = "engineering/skills/documentation"
+
+[[skill]]
+name = "sdd"
+repo = "liatrio-labs/spec-driven-workflow"
+path = "skill"
+
+[[skill]]
+name = "terraform-style-guide"
+repo = "hashicorp/agent-skills"
+path = "plugins/terraform/skills/terraform-style-guide"
+
+[[skill]]
+name = "eli5"
+repo = "anthropics/claude-plugins-community"
+path = "eli5/skills/eli5"

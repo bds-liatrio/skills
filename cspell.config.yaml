@@ -2,24 +2,31 @@ version: "0.2"
 language: en
 
 words:
-  - agentsmd
+  - anthropics
   - APFS
+  - bunx
   - Codex
   - evals
   - frontmatter
+  - GITHUB
+  - PAT
   - sighup
   - wayfinder
-  - obra
   - mattpocock
   - pyproject
   - pytest
+  - sickn
   - repo
   - sdd
   - skillsrc
+  - sykesdev
   - systemfiles
   - taskfile
   - venv
   - vercel
+  - workflow
+  - worktree
+  - worktrees
 
 ignorePaths:
   - .git/**

@@ -2,12 +2,13 @@
 
 > Scope: Root project (applies to all subdirectories unless overridden)
 
-Agent skills catalog for the [skills CLI](https://github.com/vercel-labs/skills) and a Cursor [Agent Plugin](https://agent-plugins.org) (`plugin.json` + `skills/`). Each skill is `skills/<name>/SKILL.md` (+ optional helpers).
+Agent skills catalog for the [skills CLI](https://github.com/vercel-labs/skills). Each skill is `skills/<name>/SKILL.md` (+ optional helpers).
 
 ## Quick Facts
 
 - **Primary language:** Markdown skills; Python 3.12+ for contracts and catalog scripts
 - **Package manager:** [uv](https://docs.astral.sh/uv/) (`pyproject.toml`, `package = false`)
+- **JS runner:** [Bun](https://bun.sh) (`bun`, `bunx`) — not `npm`/`npx`
 - **Entrypoints:** `task` via `Taskfile.yml`
 - **CI:** `.github/workflows/ci.yml` → `task ci`; PR title lint; scheduled upstream sync
 
@@ -17,7 +18,7 @@ Agent skills catalog for the [skills CLI](https://github.com/vercel-labs/skills)
 | --- | --- |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Repo shape, authored vs vendored, discovery contract, quality pipeline |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Bootstrap, `task` operations, local patterns (skills, tests, vendor sync) |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Human contributor workflow, upstream PAT, commit/PR conventions |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Human contributor workflow, commit/PR conventions |
 | [README.md](README.md) | Install UX and public skill inventory |
 
 ## Orientation (one screen)
@@ -25,6 +26,7 @@ Agent skills catalog for the [skills CLI](https://github.com/vercel-labs/skills)
 - **Authored** skills: edit `skills/<name>/`; dir name = frontmatter `name`.
 - **Vendored** skills: edit `upstream-skills.toml` only → `task sync-upstream-skills`; never hand-edit vendored trees.
 - Day-to-day gate: `task ci` (`validate` + `lint`). Details: [DEVELOPMENT.md](docs/DEVELOPMENT.md).
+- Prefer `bun`/`bunx` over `npm`/`npx` (including the skills CLI).
 - How the catalog fits together: [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - `.lavish/` is local scratch, not canon.
 
