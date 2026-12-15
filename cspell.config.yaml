@@ -13,6 +13,7 @@ words:
   - sighup
   - wayfinder
   - mattpocock
+  - pyproject
   - pytest
   - sickn
   - repo
@@ -33,4 +34,3 @@ ignorePaths:
   - .venv/**
   - node_modules/**
   - skills/**
-  - docs/**
