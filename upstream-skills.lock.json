@@ -6,9 +6,9 @@
       "source_url": "https://github.com/sickn33/agentic-awesome-skills",
       "path": "skills/clean-code",
       "ref": null,
-      "commit": "23e8bf0b3eedf2d6205e5945dc27e3856c3abba9",
+      "commit": "13e67550c81d8cfe1c0efb678570a48eec667562",
       "license": "MIT",
-      "synced_at": "2026-12-17T13:24:18.898009+00:00"
+      "synced_at": "2026-12-18T12:58:33.831964+00:00"
     },
     "code-review": {
       "repo": "mattpocock/skills",
@@ -33,9 +33,9 @@
       "source_url": "https://github.com/anthropics/knowledge-work-plugins",
       "path": "engineering/skills/documentation",
       "ref": null,
-      "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+      "commit": "8c4d3998a134409430a7596fff7167de6260ed16",
       "license": "Apache-2.0",
-      "synced_at": "2026-12-16T02:28:54.581720+00:00"
+      "synced_at": "2026-12-18T12:58:34.310118+00:00"
     },
     "domain-modeling": {
       "repo": "mattpocock/skills",
